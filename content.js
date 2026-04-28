@@ -118,3 +118,11 @@ document.addEventListener("mousedown", (event) => {
         removePopup();
     }
 });
+
+document.addEventListener("keydown", (event) => {
+  if (event.keyCode === 27) {
+    if (activePopup) {
+      removePopup();
+    }
+  }
+});
