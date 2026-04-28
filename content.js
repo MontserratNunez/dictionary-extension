@@ -50,6 +50,7 @@ function showPopup(selection, word, definition, example, phonetic, audio) {
 
     const popup = document.createElement("div");
     popup.id = "dictionary-popup";
+    popup.style.zIndex = getHeaderZIndex();
 
     popup.innerHTML = `
         <div class="popup-header">
@@ -99,11 +100,45 @@ function showPopup(selection, word, definition, example, phonetic, audio) {
 }
 
 function positionPopup(selection, popup) {
-    const range = selection.getRangeAt(0);
-    const rect = range.getBoundingClientRect();
+  const range = selection.getRangeAt(0);
+  const rect = range.getBoundingClientRect();
 
-    popup.style.top = `${rect.bottom + window.scrollY + 8}px`;
-    popup.style.left = `${rect.left + window.scrollX}px`;
+  const margin = 8;
+
+
+  let top = rect.bottom + window.scrollY + margin;
+  let left = rect.left + window.scrollX;
+
+  popup.style.top = `${top}px`;
+  popup.style.left = `${left}px`;
+
+  const popupRect = popup.getBoundingClientRect();
+
+  const viewportWidth = window.innerWidth;
+  const viewportHeight = window.innerHeight;
+
+  if (popupRect.right > viewportWidth - margin) {
+    left -= popupRect.right - viewportWidth + margin;
+  }
+
+  if (left < margin) {
+    left = margin;
+  }
+
+  if (popupRect.bottom > viewportHeight - margin) {
+    top =
+      rect.top +
+      window.scrollY -
+      popupRect.height -
+      margin;
+  }
+
+  if (top < margin) {
+    top = margin;
+  }
+
+  popup.style.top = `${top}px`;
+  popup.style.left = `${left}px`;
 }
 
 function removePopup() {
@@ -126,3 +161,13 @@ document.addEventListener("keydown", (event) => {
     }
   }
 });
+
+function getHeaderZIndex() {
+  const header = document.querySelector("header, nav");
+  if (!header) return 100;
+
+  const z = window.getComputedStyle(header).zIndex;
+  const zIndex = parseInt(z, 10);
+
+  return Number.isNaN(zIndex) ? 100 : zIndex - 1;
+}
