@@ -1,0 +1,14 @@
+{
+  "name": "Smart Dictionary Reader",
+  "description": "Select a word and see its definition, example, and pronunciation.",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": [],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["popup.css"]
+    }
+  ]
+}
