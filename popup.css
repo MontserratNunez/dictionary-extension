@@ -20,16 +20,33 @@
   margin-bottom: 6px;
 }
 
+#dictionary-popup .actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
 #dictionary-popup button {
-  margin-top: 6px;
   padding: 6px 10px;
-  border-radius: 6px;
   border: none;
-  background: #4f46e5;
-  color: white;
+  border-radius: 6px;
   cursor: pointer;
 }
 
-#dictionary-popup button:hover {
+#dictionary-popup #play-audio{
+  margin-top: 6px;
+  background: #4f46e5;
+  color: white;
+}
+
+#dictionary-popup #play-audio:hover {
   background: #4338ca;
+}
+
+#dictionary-popup #search {
+  background: #f1f5f9;
+}
+
+#dictionary-popup #search:hover {
+  background: #e2e8f0;
 }

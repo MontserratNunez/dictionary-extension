@@ -56,7 +56,12 @@ function showPopup(selection, word, definition, example, phonetic, audio) {
         <div class="phonetic">${phonetic}</div>
         <p><b>Definition:</b> ${definition}</p>
         <p><b>Example:</b> ${example}</p>
-        ${audio ? `<button id="play-audio">🔊 Pronunciation</button>` : `<i>No audio available</i>`}
+        
+        <div class="actions">
+          ${audio ? `<button id="play-audio">🔊 Pronunciation</button>` : ``}
+          <button id="search">🔍 Search</button>
+        </div>
+
     `;
 
     popup.addEventListener("mousedown", e => e.stopPropagation());
@@ -75,6 +80,15 @@ function showPopup(selection, word, definition, example, phonetic, audio) {
             }
         };
     }
+
+    const googleBtn = popup.querySelector("#search");
+    if (googleBtn) {
+      googleBtn.onclick = () => {
+        const query = encodeURIComponent(word);
+        window.open(`https://www.google.com/search?q=${query}`, "_blank");
+      };
+    }
+
 }
 
 function positionPopup(selection, popup) {
