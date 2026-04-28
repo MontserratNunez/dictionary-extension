@@ -52,7 +52,11 @@ function showPopup(selection, word, definition, example, phonetic, audio) {
     popup.id = "dictionary-popup";
 
     popup.innerHTML = `
-        <strong>${word}</strong>
+        <div class="popup-header">
+          <strong>${word}</strong>
+          <button id="close-popup" title="Close">✖</button>
+        </div>
+
         <div class="phonetic">${phonetic}</div>
         <p><b>Definition:</b> ${definition}</p>
         <p><b>Example:</b> ${example}</p>
@@ -88,6 +92,9 @@ function showPopup(selection, word, definition, example, phonetic, audio) {
         window.open(`https://www.google.com/search?q=${query}`, "_blank");
       };
     }
+
+    const closeBtn = popup.querySelector("#close-popup");
+    closeBtn.onclick = () => removePopup();
 
 }
 
